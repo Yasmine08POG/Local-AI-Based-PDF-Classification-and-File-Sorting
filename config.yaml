@@ -1,0 +1,29 @@
+# ===========================
+# AI PDF File Management - Config
+# ===========================
+
+model:
+  provider: "ollama"         
+  name: "llama2:latest"                    
+  max_tokens: 3500            
+  prompt_template: |
+    You are an assistant that classifies documents based on their content.
+    Always respond in English JSON format, regardless of the document language.
+    Return ONLY a JSON object with keys:
+      - New suggested name for the file (append "_fr" at the end if the document is in French) and it will always be a pdf
+      - domain (ex: University, Work, Personal)
+      - document_type (ex: Report, Notes, Email, Contract)
+      - project_name (if any)
+      - gtd_category (Next Actions, Projects, Reference)
+    Do NOT write anything else. Do not include explanations.
+    Text to classify:
+    "{text}"
+
+paths:
+  raw_data: "C:/Users/Yasmine/Downloads/PDFs for project" # Folder containing input PDFs
+  output: "C:/Users/Yasmine/Downloads/PDFs for project/output"    # Folder to store organized PDFs
+
+logging:
+  enable: true
+  log_file: "results/logs/pipeline.log"
+      
